@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>💌</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:#ffdbe3;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial;
+  overflow:hidden;
+}
+button,input{
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  margin:5px;
+}
+button{
+  background:#f2789f;
+  color:white;
+  cursor:pointer;
+}
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+.box{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+  max-width:320px;
+}
+.small{
+  position:absolute;
+  bottom:10px;
+  right:15px;
+  font-size:12px;
+  opacity:.6;
+}
+#envelope{
+  width:280px;
+  height:180px;
+  background:#f9c5d1;
+  position:relative;
+  box-shadow:0 4px 20px rgba(0,0,0,.2);
+  overflow:hidden;
+}
+#flap{
+  position:absolute;
+  top:0;
+  border-left:140px solid transparent;
+  border-right:140px solid transparent;
+  border-top:90px solid #f2789f;
+  transform-origin:top;
+  transition:1s;
+}
+#letter{
+  position:absolute;
+  width:240px;
+  height:140px;
+  background:white;
+  left:20px;
+  bottom:-160px;
+  transition:1s;
+}
+.open #flap{transform:rotateX(180deg);}
+.open #letter{bottom:20px;}
+.heart{
+  position:absolute;
+  bottom:0;
+  font-size:20px;
+  animation:up 4s linear forwards;
+}
+@keyframes up{
+  to{transform:translateY(-700px);opacity:0;}
+}
+.pulse{
+  font-size:28px;
+  animation:pulse 1s infinite;
+  color:#f2789f;
+}
+@keyframes pulse{
+  50%{transform:scale(1.2);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="envelope">
+  <div id="flap"></div>
+  <div id="letter"></div>
+</div>
+
+<div class="modal" id="m1">
+  <div class="box">
+    <h3>Para Senhora Duda 💌</h3>
+    <p>É mesmo a Senhora Duda? 🤨</p>
+    <button onclick="sobrenome()">SIM</button>
+  </div>
+</div>
+
+<div class="modal" id="m2">
+  <div class="box">
+    <h3>Qual seu sobrenome?</h3>
+    <input id="sob" placeholder="Digite aqui">
+    <button onclick="verSob()">OK</button>
+  </div>
+</div>
+
+<div class="modal" id="m3">
+  <div class="box">
+    <h3>Nome da sua mãe?</h3>
+    <input id="mae" placeholder="Digite aqui">
+    <button onclick="verMae()">OK</button>
+    <div class="small">dica: diva</div>
+  </div>
+</div>
+
+<div class="modal" id="m4">
+  <div class="box">
+    <h3>Qual a Duda mais legal?</h3>
+    <button onclick="ganhou()">Duda Leão</button>
+    <button id="foge">Duda Murat</button>
+  </div>
+</div>
+
+<div class="modal" id="final">
+  <div class="box">
+    <h3>Tá bom… você ganhou 😌</h3>
+    <p>É a mais legal 💖</p>
+    <button onclick="abrirTudo()">💌</button>
+  </div>
+</div>
+
+<div class="modal" id="quiz">
+  <div class="box">
+    <h3>O que eu mais gosto em você?</h3>
+    <button onclick="errado()">Olhos</button>
+    <button onclick="errado()">Personalidade</button>
+    <button onclick="errado()">Cabelo</button>
+    <button onclick="errado()">Cheiro</button>
+  </div>
+</div>
+
+<div class="modal" id="fim">
+  <div class="box">
+    <div class="pulse">EU GOSTO DE TUDO 💖</div>
+    <h2>TE LOVOOOO MUITO 😭❤️</h2>
+  </div>
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6e3b1eab9a.mp3">
+</audio>
+
+<script>
+const music=document.getElementById("music");
+const foge=document.getElementById("foge");
+
+window.onload=()=>document.getElementById("m1").style.display="flex";
+
+function sobrenome(){fechar();m2.style.display="flex";}
+function verSob(){
+  if(sob.value.toLowerCase()=="murat"){fechar();m3.style.display="flex";}
+  else alert("Errado 😈");
+}
+function verMae(){
+  if(mae.value.toLowerCase()=="vivi diva"){fechar();m4.style.display="flex";}
+  else alert("Errado 😏");
+}
+function ganhou(){fechar();final.style.display="flex";}
+function abrirTudo(){
+  fechar();
+  envelope.classList.add("open");
+  music.play();
+  setInterval(()=>{let h=document.createElement("div");
+  h.className="heart";h.innerHTML="❤️";
+  h.style.left=Math.random()*innerWidth+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000)},300);
+  quiz.style.display="flex";
+}
+function errado(){fechar();fim.style.display="flex";}
+function fechar(){document.querySelectorAll(".modal").forEach(m=>m.style.display="none");}
+
+foge.onmouseover=()=>{
+  foge.style.position="absolute";
+  foge.style.left=Math.random()*200+"px";
+  foge.style.top=Math.random()*150+"px";
+};
+</script>
+
+</body>
+</html>
